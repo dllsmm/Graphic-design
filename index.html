@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Design Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    #gallery img {
+      width: 300px;
+      margin: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Uploaded Designs</h1>
+  <div id="gallery"></div>
+
+  <script>
+    fetch('/images')
+      .then(res => res.json())
+      .then(images => {
+        const gallery = document.getElementById('gallery');
+        images.forEach(img => {
+          const image = document.createElement('img');
+          image.src = `/uploads/${img}`;
+          gallery.appendChild(image);
+        });
+      });
+  </script>
+</body>
+</html>
